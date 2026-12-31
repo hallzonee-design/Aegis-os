@@ -1,0 +1,19 @@
+name: Build AegisOS ISO
+on:
+  workflow_dispatch:
+  push:
+    paths: ['AegisOS.zip']
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Распаковать
+        run: unzip -o AegisOS.zip
+      - name: Собрать ISO
+        run: docker run --rm --privileged -v "$PWD:/w" -w /w debian:bookworm bash AegisOS/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AegisOS
+          path: AegisOS.iso
+          compression-level: 0
